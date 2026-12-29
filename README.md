@@ -23,3 +23,12 @@ R2 Score: 0.9592
 ```bash
 pip install -r requirements.txt
 streamlit run app.py
+
+Save the file.
+
+Then run:
+
+```powershell
+git add README.md
+git commit -m "Add live app URL to README"
+git push origin main
