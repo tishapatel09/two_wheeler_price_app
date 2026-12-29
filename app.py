@@ -1,6 +1,7 @@
 import streamlit as st
 import pandas as pd
 import joblib
+import numpy as np
 
 st.title("Two-Wheeler Price Prediction")
 
@@ -57,3 +58,15 @@ if submit:
         estimated_price = round(prediction[0] / 100) * 100
 
         st.success(f"Estimated price: Rs {estimated_price:,.0f}")
+
+        tree_predictions = np.array([
+    tree.predict(input_data.to_numpy())[0]
+    for tree in model.estimators_
+])
+
+lower_range = np.percentile(tree_predictions, 10)
+upper_range = np.percentile(tree_predictions, 90)
+
+st.info(
+    f"Likely price range: Rs {lower_range:,.0f} - Rs {upper_range:,.0f}"
+)
