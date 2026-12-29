@@ -59,10 +59,11 @@ if submit:
 
         st.success(f"Estimated price: Rs {estimated_price:,.0f}")
 
-        tree_predictions = np.array([
-    tree.predict(input_data.to_numpy())[0]
-    for tree in model.estimators_
-])
+        tree_predictions = []
+
+for tree in model.estimators_:
+    tree_price = tree.predict(input_data.to_numpy())[0]
+    tree_predictions.append(tree_price)
 
 lower_range = np.percentile(tree_predictions, 10)
 upper_range = np.percentile(tree_predictions, 90)
